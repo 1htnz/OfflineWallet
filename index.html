@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Secure BTC Vault</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main class="shell">
+  <section id="lockPanel" class="lock-panel" aria-label="Pattern lock">
+    <div class="topbar">
+      <div class="brand">Vault</div>
+      <div class="status offline">OFFLINE • SECURE</div>
+    </div>
+
+    <div class="pattern-wrap" id="patternWrap" role="application" aria-label="pattern area">
+      <canvas id="lineCanvas"></canvas>
+      <!-- dots inserted by JS -->
+    </div>
+
+    <div class="hint">Swipe The Pattern</div>
+    <div class="small-note">Crypto Wallet — Offline Mode</div>
+  </section>
+
+  <section id="dashboard" class="dashboard" aria-hidden="true">
+    <header class="dashboard-header">
+      <div class="title-row">
+        <div class="brand">Offline Wallet</div>
+      </div>
+      <div class="balance-card">
+        <div class="balance-left">
+          <div class="label">Available</div>
+          <div id="btcAmount" class="amount">0.0000 BTC</div>
+          <div id="usdAmount" class="fiat">—</div>
+        </div>
+        <div class="balance-right">
+          <canvas id="qrCanvas" width="120" height="120" class="qr"></canvas>
+          <button id="copyAddr" class="btn-ghost">Copy Address</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="info">
+      <div class="addr-row">
+        <div class="addr-label">Address</div>
+        <div id="addrText" class="addr">bc1qz92qxgx2mnj9hn5edvurgaf4v0pdj6sr49ppae</div>
+      </div>
+
+      <div class="txs-row">
+        <div class="txs-title">Recent Activity</div>
+        <ul id="txList" class="tx-list"></ul>
+      </div>
+    </section>
+
+    <footer class="dash-footer">
+      <div class="last-open">Last opened: <span id="lastOpen">—</span></div>
+    </footer>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
